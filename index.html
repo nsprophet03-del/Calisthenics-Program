@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAMEWORK — Bodyweight Strength Program</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="titleblock">
+  <div class="titleblock__left">
+    <img src="logo.png" alt="" class="titleblock__logo">
+    <div class="titleblock__name">
+      <h1>FRAMEWORK</h1>
+      <p>Bodyweight strength, engineered from the ground up.</p>
+    </div>
+  </div>
+  <div class="titleblock__right">
+    <div class="spec">
+      <span class="spec__label">Subject</span>
+      <span class="spec__value">No-Equipment Calisthenics</span>
+    </div>
+    <div class="spec">
+      <span class="spec__label">Focus</span>
+      <span class="spec__value">Full Body + Knee Reinforcement</span>
+    </div>
+    <div class="spec">
+      <span class="spec__label">Rev.</span>
+      <span class="spec__value" id="todayDate">—</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabNav">
+  <button class="tab is-active" data-tab="dashboard">
+    <span class="tab__index">01</span> Dashboard
+  </button>
+  <button class="tab" data-tab="program">
+    <span class="tab__index">02</span> Program
+  </button>
+  <button class="tab tab--amber" data-tab="kneelab">
+    <span class="tab__index">03</span> Knee Lab
+  </button>
+  <button class="tab" data-tab="tracker">
+    <span class="tab__index">04</span> Tracker
+  </button>
+  <button class="tab" data-tab="progress">
+    <span class="tab__index">05</span> Progress
+  </button>
+</nav>
+
+<main id="appMain">
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="panel" id="panel-dashboard" data-panel="dashboard">
+    <div class="sheet-header">
+      <h2><span class="sheet-num">01</span> Dashboard</h2>
+      <p class="sheet-sub">Current status &amp; today's recommended work.</p>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card stat-card">
+        <span class="stat-card__label">Current Streak</span>
+        <span class="stat-card__value" id="statStreak">0</span>
+        <span class="stat-card__unit">days</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-card__label">Logged Workouts</span>
+        <span class="stat-card__value" id="statTotal">0</span>
+        <span class="stat-card__unit">total</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-card__label">Left Knee Pain (avg 7d)</span>
+        <span class="stat-card__value" id="statPainL">—</span>
+        <span class="stat-card__unit">/ 10</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-card__label">Right Knee Pain (avg 7d)</span>
+        <span class="stat-card__value" id="statPainR">—</span>
+        <span class="stat-card__unit">/ 10</span>
+      </div>
+    </div>
+
+    <div class="card today-card">
+      <div class="today-card__head">
+        <span class="eyebrow">Today's Focus — <span id="dayName">—</span></span>
+        <h3 id="todayFocusTitle">—</h3>
+      </div>
+      <p id="todayFocusDesc" class="today-card__desc"></p>
+      <div class="today-card__actions">
+        <button class="btn btn--primary" id="goToProgramBtn">Open Program</button>
+        <button class="btn btn--ghost" id="goToKneeLabBtn">Open Knee Lab</button>
+      </div>
+    </div>
+
+    <div class="card last-card">
+      <span class="eyebrow">Last Logged Session</span>
+      <div id="lastSessionBody">
+        <p class="muted">No sessions logged yet. Head to the Tracker tab once you finish a workout.</p>
+      </div>
+    </div>
+
+    <div class="card note-card note-card--amber">
+      <span class="eyebrow">Before You Start</span>
+      <p>This program assumes you've cleared overhead strength &amp; squatting work with your orthopedic surgeon or physical therapist — especially the Knee Lab and pistol squat progression. Stop any movement that produces sharp, pinching, or swelling-inducing pain, and track both knees separately since one side may lag behind the other.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAM ============ -->
+  <section class="panel" id="panel-program" data-panel="program" hidden>
+    <div class="sheet-header">
+      <h2><span class="sheet-num">02</span> Program</h2>
+      <p class="sheet-sub">Every muscle group, three levels deep. Master a level's cues before moving up.</p>
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-group" id="groupFilters"></div>
+      <div class="filter-group filter-group--level" id="levelFilters">
+        <button class="chip is-active" data-level="all">All Levels</button>
+        <button class="chip" data-level="beginner">Beginner</button>
+        <button class="chip" data-level="intermediate">Intermediate</button>
+        <button class="chip" data-level="advanced">Advanced</button>
+      </div>
+    </div>
+
+    <div id="exerciseGroups"></div>
+  </section>
+
+  <!-- ============ KNEE LAB ============ -->
+  <section class="panel" id="panel-kneelab" data-panel="kneelab" hidden>
+    <div class="sheet-header">
+      <h2><span class="sheet-num">03</span> Knee Lab</h2>
+      <p class="sheet-sub">A dedicated rebuild plan for two ACL reconstructions — left ~2 yrs post-op, right ~7 yrs post-op. Goal: durable, symmetrical, "bulletproof" knees, capped off with a clean two-leg pistol squat.</p>
+    </div>
+
+    <div class="card note-card note-card--amber">
+      <span class="eyebrow">Read This First</span>
+      <ul class="bullet-list">
+        <li>Both knees go through every phase — a longer time since surgery doesn't automatically mean better strength or control. Track each leg on its own.</li>
+        <li><strong>Pain rule:</strong> 0–2/10 dull ache = fine, continue. 3–4/10 = back off load or range, finish the session easy. 5+/10, sharp pain, locking, giving-way, or new swelling = stop that exercise and check with your surgeon or PT before continuing that movement.</li>
+        <li>Warm up for 5–8 minutes before knee work: ankle circles, leg swings, bodyweight squats, and 10–15 glute bridges to "wake up" the hips.</li>
+        <li>Progress phases by competency, not by calendar — you should hit the advancement criteria for several sessions in a row before moving on, on <em>both</em> legs.</li>
+        <li>This is general strength programming, not a substitute for individualized medical or physical therapy advice.</li>
+      </ul>
+    </div>
+
+    <div id="kneePhases"></div>
+
+    <div class="sheet-header sheet-header--inset">
+      <h3><span class="sheet-num">03.5</span> Pistol Squat Progression Ladder</h3>
+      <p class="sheet-sub">Work down this ladder on each leg independently. Check off a step once you can do it with control, full range, and zero knee cave for 3 clean sets of 5.</p>
+    </div>
+    <div class="pistol-ladder" id="pistolLadder"></div>
+  </section>
+
+  <!-- ============ TRACKER ============ -->
+  <section class="panel" id="panel-tracker" data-panel="tracker" hidden>
+    <div class="sheet-header">
+      <h2><span class="sheet-num">04</span> Tracker</h2>
+      <p class="sheet-sub">Log sessions, monitor knee symptoms, keep your data backed up.</p>
+    </div>
+
+    <div class="card log-form-card">
+      <span class="eyebrow">New Entry</span>
+      <form id="logForm" class="log-form">
+        <div class="log-form__row">
+          <label>Date
+            <input type="date" id="logDate" required>
+          </label>
+          <label>Focus
+            <select id="logFocus">
+              <option value="push">Push (Chest/Shoulders/Triceps)</option>
+              <option value="pull">Pull (Back/Biceps)</option>
+              <option value="legs">Legs / Knee Lab</option>
+              <option value="core">Core</option>
+              <option value="full">Full Body</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="block-label">Exercises Completed
+          <span class="hint">Pick from the program, add sets/reps or hold time.</span>
+        </label>
+        <div id="logExerciseRows" class="log-exercise-rows"></div>
+        <button type="button" class="btn btn--ghost btn--small" id="addExerciseRowBtn">+ Add Exercise</button>
+
+        <div class="log-form__row log-form__row--pain">
+          <label>Left Knee Pain
+            <div class="range-row">
+              <input type="range" id="painLeft" min="0" max="10" value="0">
+              <span id="painLeftVal">0</span>/10
+            </div>
+          </label>
+          <label>Right Knee Pain
+            <div class="range-row">
+              <input type="range" id="painRight" min="0" max="10" value="0">
+              <span id="painRightVal">0</span>/10
+            </div>
+          </label>
+        </div>
+
+        <label class="block-label">Notes
+          <textarea id="logNotes" rows="2" placeholder="How did it feel? Anything to remember next time?"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn--primary">Save Entry</button>
+      </form>
+    </div>
+
+    <div class="card backup-card">
+      <span class="eyebrow">Backup</span>
+      <p class="muted small">Data is stored in this browser only. Export a backup occasionally, especially if you run this app from a local file.</p>
+      <div class="backup-actions">
+        <button class="btn btn--ghost btn--small" id="exportBtn">Export JSON</button>
+        <label class="btn btn--ghost btn--small file-btn">
+          Import JSON
+          <input type="file" id="importInput" accept="application/json" hidden>
+        </label>
+      </div>
+    </div>
+
+    <div class="sheet-header sheet-header--inset">
+      <h3><span class="sheet-num">04.5</span> Session Log</h3>
+    </div>
+    <div id="logHistory" class="log-history"></div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section class="panel" id="panel-progress" data-panel="progress" hidden>
+    <div class="sheet-header">
+      <h2><span class="sheet-num">05</span> Progress</h2>
+      <p class="sheet-sub">Trends across sessions and knees.</p>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Workouts Per Week (last 8 weeks)</span>
+      <canvas id="weeklyChart" width="700" height="220"></canvas>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Knee Pain Trend (last 14 entries)</span>
+      <canvas id="painChart" width="700" height="220"></canvas>
+      <div class="legend">
+        <span><i class="dot dot--cyan"></i> Left Knee</span>
+        <span><i class="dot dot--orange"></i> Right Knee</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Pistol Squat Status</span>
+      <div id="pistolStatus" class="pistol-status"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Exercise detail modal -->
+<div class="modal" id="exerciseModal" hidden>
+  <div class="modal__backdrop" id="modalBackdrop"></div>
+  <div class="modal__panel" role="dialog" aria-modal="true">
+    <button class="modal__close" id="modalClose" aria-label="Close">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>FRAMEWORK — bodyweight programming for general strength and knee resilience. Not medical advice; coordinate with your orthopedic surgeon or physical therapist, particularly for ACL rehab decisions.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
